@@ -5,3 +5,4 @@
 .button:focus-visible,.menu-toggle:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
 @media(max-width:760px){.hero h1,.page-intro h1{font-size:clamp(2.45rem,12vw,3.2rem);line-height:1}.hero p.lead{font-size:1.08rem}.hero-detail{font-size:.98rem}.hero-visual{margin-top:.75rem}.hero-caption{font-size:.85rem}.button{width:100%;text-align:center}.actions{align-items:stretch}.actions a{width:100%;text-align:center}.prose{padding-top:2.5rem}.prose h2{font-size:1.8rem}}
 .list li:before{content:'•'}
+.process-list{counter-reset:process}.process-list li{counter-increment:process;padding-left:3rem}.process-list li:before{content:counter(process,decimal-leading-zero);font-weight:750;font-size:.82rem;top:1.05rem}
