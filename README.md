@@ -25,6 +25,8 @@ npm run preview
 - Recursos: `src/content/recursos/*.md`. Solo los documentos con `status: published` aparecen en la web y el sitemap; los dos iniciales quedan como borradores.
 - Seguimiento agregado: `docs/seguimiento-agregado.md`.
 - Textos legales en borrador: `docs/legal/` y las rutas `/aviso-legal/` y `/privacidad/` están marcadas `noindex` y fuera del sitemap hasta su revisión.
+- Política de cookies en borrador: `docs/legal/cookies.md` y `/cookies/`, también fuera del sitemap.
+- Dirección de imágenes y control de licencias: `docs/direccion-arte-imagenes.md`.
 
 ## Entorno y despliegue
 
