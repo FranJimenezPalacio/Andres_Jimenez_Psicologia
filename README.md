@@ -33,3 +33,5 @@ npm run preview
 Copiar `.env.example` a `.env` y ajustar `PUBLIC_SITE_URL`. En vistas previas usar `PUBLIC_PREVIEW=true`; también se detectan automáticamente `localhost` y dominios `*.pages.dev` para añadir `noindex` y bloquear robots.
 
 Cloudflare Pages: framework Astro, comando `npm run build`, directorio de salida `dist`, rama de producción `main`. Mantener Carrd activo durante la revisión. El lanzamiento queda condicionado a la aprobación de Andrés, revisión de los textos legales y confirmación de los requisitos aplicables a la consulta online.
+
+Si la cuenta de Cloudflare muestra el flujo actual de Workers Builds, usar `From Git repository`, rama `main`, comando de build `npm run build`, comando de deploy `npx wrangler deploy` y comando de preview `npx wrangler preview`. El archivo `wrangler.jsonc` configura los assets estáticos de `dist` y una configuración de previews vacía para que Wrangler pueda crear previews sin inventar bindings.
