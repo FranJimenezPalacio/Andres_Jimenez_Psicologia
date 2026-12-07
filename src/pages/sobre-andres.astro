@@ -1,4 +1,19 @@
 ---
-import Layout from '../layouts/Layout.astro'; import { consulta } from '../config/consulta';
+import Layout from '../layouts/Layout.astro';
+import { consulta } from '../config/consulta';
 ---
-<Layout title="Sobre Andrés Jiménez"><section class="page-intro"><div class="container"><p class="eyebrow">Sobre la consulta</p><h1>Un acompañamiento cercano, claro y con herramientas.</h1><p>Andrés Jiménez · {consulta.denominacion} · Colegiado {consulta.colegiacion}</p></div></section><article class="prose"><p>Mi forma de trabajar parte de la escucha y del respeto por tu historia. La terapia no consiste en darte respuestas cerradas, sino en ayudarte a entender qué está ocurriendo y a probar cambios que tengan sentido para ti.</p><h2>Formación y enfoque</h2><p>Trabajo desde la terapia cognitivo-conductual y me he formado en dependencia emocional y autoestima con Silvia Congost. Esta mención describe la formación realizada y no implica atribuir avales o certificaciones adicionales.</p><p>Me centro especialmente en la dependencia emocional, la ansiedad en las relaciones, el miedo al abandono, los celos, las rupturas y la dificultad para poner límites.</p><h2>Un espacio respetuoso</h2><p>La consulta ofrece una atención respetuosa con las personas LGTB. Puedes traer tus dudas, contradicciones y preocupaciones sin tener que presentarlas de una forma perfecta.</p><div class="actions"><a class="button" href="/reservar/">Hablar sobre tu caso</a></div></article></Layout>
+<Layout title="Sobre Andrés Jiménez">
+  <section class="page-intro"><div class="container"><p class="eyebrow">Sobre Andrés</p><h1>Un espacio para entenderte sin tener que explicarlo todo perfecto.</h1><p>{consulta.denominacion} · Colegiado {consulta.colegiacion}</p></div></section>
+  <article class="prose">
+    <p class="lead">Soy Andrés Jiménez. Acompaño a personas adultas que sienten que sus relaciones ocupan demasiado espacio mental: miedo a que la otra persona se aleje, celos, rupturas o dificultad para poner límites.</p>
+    <p>Mi forma de trabajar parte de la escucha y del respeto por tu historia. No se trata de darte respuestas cerradas ni de decirte qué decisión tomar, sino de ayudarte a entender qué está ocurriendo y a probar cambios que tengan sentido para ti.</p>
+    <h2>Cómo trabajo</h2>
+    <p>Trabajo desde la terapia cognitivo-conductual, adaptando las herramientas a tu situación y a tus objetivos. Exploramos la relación entre lo que ocurre, lo que piensas, lo que sientes y lo que haces para abrir alternativas que puedas llevar a tu día a día.</p>
+    <ul class="list"><li><strong>Escuchamos el patrón.</strong> Qué se activa, qué necesitas y cómo respondes cuando una relación te importa.</li><li><strong>Lo traducimos a situaciones concretas.</strong> Mensajes, silencios, discusiones, límites y decisiones.</li><li><strong>Practicamos herramientas.</strong> Para que el trabajo no se quede solo en entender, sino que también puedas probar algo distinto.</li></ul>
+    <h2>Formación</h2>
+    <p>Me he formado en dependencia emocional y autoestima con Silvia Congost. Esta mención describe la formación realizada y no implica atribuir avales o certificaciones adicionales.</p>
+    <h2>Un espacio respetuoso</h2>
+    <p>La consulta ofrece una atención respetuosa con las personas LGTB. Puedes traer tus dudas, contradicciones y preocupaciones sin tener que presentarlas de una forma perfecta.</p>
+    <div class="actions"><a class="button" href="/reservar/">Reservar una llamada informativa</a><a href="/terapia-online/">Ver cómo funciona la terapia →</a></div>
+  </article>
+</Layout>
