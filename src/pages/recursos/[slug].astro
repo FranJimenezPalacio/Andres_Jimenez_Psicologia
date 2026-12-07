@@ -1,0 +1,6 @@
+---
+import Layout from '../../layouts/Layout.astro'; import { getCollection, render } from 'astro:content';
+export async function getStaticPaths(){const all=await getCollection('recursos', ({data})=>data.status==='published'); return all.map((recurso)=>({params:{slug:recurso.slug},props:{recurso}}));}
+const { recurso } = Astro.props; const { Content } = await render(recurso);
+---
+<Layout title={recurso.data.title} description={recurso.data.description}><article class="prose"><p class="eyebrow">{recurso.data.topic}</p><h1>{recurso.data.title}</h1><p>{recurso.data.description}</p><Content /></article></Layout>

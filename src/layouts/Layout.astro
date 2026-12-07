@@ -1,0 +1,52 @@
+---
+import { consulta } from '../config/consulta';
+import '../styles/global.css';
+const { title = consulta.marca, description = 'Terapia individual online para adultos, especializada en dependencia emocional y ansiedad en las relaciones.', noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, consulta.siteUrl).toString();
+const isPreview = import.meta.env.PUBLIC_PREVIEW === 'true' || consulta.siteUrl.includes('.pages.dev') || consulta.siteUrl.includes('localhost');
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title} · {consulta.marca}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(isPreview || noindex) && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:title" content={`${title} · ${consulta.marca}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#174a3a" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="/" aria-label={`${consulta.marca}, inicio`}><span>Andrés Jiménez</span><small>Psicología</small></a>
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav">Menú</button>
+        <nav id="main-nav" aria-label="Navegación principal">
+          <a href="/terapia/dependencia-emocional/">Terapia</a>
+          <a href="/terapia-online/">Cómo funciona</a>
+          <a href="/sobre-andres/">Sobre Andrés</a>
+          <a href="/recursos/">Recursos</a>
+          <a class="button button-small" href="/reservar/">Reservar llamada</a>
+        </nav>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div><a class="brand brand-footer" href="/"><span>Andrés Jiménez</span><small>Psicología</small></a><p>{consulta.denominacion} · Colegiado {consulta.colegiacion}</p></div>
+        <div class="footer-links"><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a><a href="/reservar/">Contacto y agenda</a></div>
+      </div>
+      <div class="container footer-note"><p>Consulta online para adultos. La información de esta web no sustituye una valoración profesional.</p><p>© {new Date().getFullYear()} {consulta.marca}</p></div>
+    </footer>
+    <script>
+      const toggle = document.querySelector('.menu-toggle');
+      const nav = document.querySelector('#main-nav');
+      toggle?.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') === 'true'; toggle.setAttribute('aria-expanded', String(!open)); nav?.classList.toggle('is-open', !open); });
+    </script>
+  </body>
+</html>
