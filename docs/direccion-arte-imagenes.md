@@ -1,6 +1,6 @@
 # Dirección de imágenes
 
-## Decisión provisional
+## Decisión actual
 
 Sí conviene incorporar alguna imagen adicional, pero no llenar la web de fotografías genéricas. La fotografía de Andrés debe ser el elemento principal de confianza; las imágenes secundarias deberían aportar contexto y no competir con él.
 
@@ -33,4 +33,4 @@ Son recursos muy repetidos en webs de psicología y no ayudan a recordar a Andr�
 - Recibir la fotografía original y confirmar autorización de uso.
 - Confirmar licencia o autorización de cualquier imagen adicional.
 - Guardar origen y licencia en el repositorio si se incorpora una imagen externa.
-- No copiar automáticamente las imágenes de Carrd: solo se ha reutilizado provisionalmente el retrato autorizado por Andrés.
+- Se utiliza el retrato original facilitado y autorizado por Andrés en `public/images/andres-jimenez.jpeg`.
