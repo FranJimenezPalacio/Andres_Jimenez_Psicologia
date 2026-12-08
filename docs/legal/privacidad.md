@@ -1,58 +1,35 @@
 # Borrador de política de privacidad
 
-**Estado:** borrador. La identidad del responsable está incorporada; no publicar como versión definitiva hasta identificar los tratamientos reales y revisar el texto profesionalmente.
+**Estado:** borrador pendiente de revisión jurídica.
 
-## 1. Responsable del tratamiento
+## Responsable
 
-- Responsable: Andrés Jiménez Palacio
+- Responsable: Andrés Jiménez Palacio, profesional autónomo
 - DNI/NIF: 11872214M
-- Domicilio: Salvador Dalí nº1
-- Correo para privacidad: andresjpsicologia@gmail.com
+- Domicilio: Calle Salvador Dalí nº1, Brunete, 28690 Madrid
 - Profesión y colegiación: Psicólogo General Sanitario, colegiado M-37127
-- Delegado de Protección de Datos: [confirmar si existe o indicar que no aplica]
+- Correo: andresjpsicologia@gmail.com
 
-## 2. Qué datos trata actualmente esta web
+## Tratamientos previstos
 
-La web estática no incorpora formularios clínicos, área privada, píxeles publicitarios ni analítica de terceros. El repositorio y la web no deben almacenar nombres, emails, historias clínicas, notas de sesión ni otros datos de pacientes.
+La web es estática y no incorpora formularios propios, área privada, newsletter, analítica de terceros, publicidad ni píxeles. No debe almacenar nombres, emails, historias clínicas, notas de sesión ni otros datos de pacientes.
 
-Al visitar la web pueden tratarse los datos técnicos estrictamente necesarios para servir los archivos y garantizar la seguridad, según la configuración del proveedor de hosting. [Confirmar proveedor, logs, plazos y transferencias.]
+Si una persona escribe al correo profesional, se tratarán los datos del mensaje y los necesarios para responderlo. La reserva se gestiona en Calendly, que puede solicitar datos de contacto y agenda y aplica su propia política de privacidad.
 
-Al acceder a Calendly, la persona usuaria pasa a un servicio externo que puede solicitar datos de contacto y de agenda. La información facilitada en Calendly se rige también por la política de privacidad de ese proveedor. [Confirmar contrato, encargado, subencargados, transferencias y configuración concreta.]
+Las finalidades previstas son responder consultas, gestionar la llamada informativa, organizar la agenda, mantener la seguridad técnica y cumplir obligaciones legales. La base jurídica concreta de cada tratamiento debe confirmarse con la configuración real.
 
-## 3. Finalidades y bases jurídicas
+## Proveedores, conservación y derechos
 
-Las finalidades previstas deben confirmarse antes de publicar:
+Deben confirmarse el hosting, el proveedor de correo, Calendly, sus funciones, subencargados, transferencias internacionales y garantías. También deben definirse los plazos del correo, Calendly, registros técnicos y documentación clínica.
 
-- gestionar una solicitud de llamada informativa;
-- organizar la agenda;
-- responder consultas recibidas por los canales profesionales que Andrés habilite;
-- cumplir obligaciones legales;
-- garantizar la seguridad y funcionamiento técnico de la web.
+Las solicitudes de acceso, rectificación, supresión, limitación, oposición y portabilidad se dirigirán a andresjpsicologia@gmail.com. También debe informarse del derecho a reclamar ante la Agencia Española de Protección de Datos.
 
-Base jurídica para cada finalidad: [completar y revisar según el canal y el tratamiento real. No asumir consentimiento, contrato o interés legítimo sin validación.]
+La web no solicita datos de salud. La documentación y los tratamientos de la relación terapéutica deben regularse en la documentación específica de la consulta.
 
-## 4. Conservación, destinatarios y transferencias
+## Pendientes críticos
 
-- Plazos de conservación: [pendiente por tratamiento].
-- Destinatarios: [hosting, Calendly, correo profesional y otros proveedores reales].
-- Transferencias internacionales: [confirmar por proveedor y configuración].
-- Encargados del tratamiento y contratos: [confirmar].
-
-## 5. Derechos
-
-La persona interesada debe poder solicitar acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad cuando proceda, así como retirar un consentimiento previamente otorgado. El canal previsto para ejercerlos será: andresjpsicologia@gmail.com.
-
-También debe indicarse la posibilidad de reclamar ante la Agencia Española de Protección de Datos cuando corresponda.
-
-## 6. Información especialmente sensible
-
-La web no solicita información clínica. No introducir datos de salud en formularios de contacto, notas de Calendly o mensajes no destinados a la atención profesional. [Revisar cómo se gestionan los datos de salud cuando comienza la relación terapéutica; esa parte no queda resuelta por esta web.]
-
-## 7. Pendientes críticos
-
-- Confirmar que el domicilio facilitado está completo.
-- Mapear cada proveedor y tratamiento.
-- Confirmar configuración de Calendly y transferencias.
-- Definir plazos de conservación.
-- Definir canal y procedimiento de derechos.
-- Revisar la relación entre esta política y la documentación clínica de la consulta.
+- Confirmar bases jurídicas por tratamiento.
+- Confirmar proveedores y transferencias.
+- Definir conservación y procedimiento de derechos.
+- Revisar la relación con la documentación clínica.
+- Obtener revisión jurídica final antes de publicar.
