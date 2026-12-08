@@ -1,15 +1,15 @@
 # Borrador de aviso legal
 
-**Estado:** borrador. No publicar como versión definitiva hasta completar los campos entre corchetes y revisar el texto con el asesoramiento profesional que corresponda.
+**Estado:** borrador. Los datos del titular están incorporados; no publicar como versión definitiva hasta revisar el texto con el asesoramiento profesional que corresponda.
 
 ## 1. Identificación del titular
 
-- Titular: [nombre completo o denominación legal]
-- NIF: [pendiente]
-- Domicilio profesional: [pendiente]
-- Correo electrónico de contacto: [pendiente]
+- Titular: Andrés Jiménez Palacio
+- DNI/NIF: 11872214M
+- Domicilio profesional: Salvador Dalí nº1
+- Correo electrónico de contacto: andresjpsicologia@gmail.com
 - Teléfono: [pendiente, si se publica]
-- Profesión y colegiación: Psicólogo General Sanitario, colegiado M-37127 [confirmar denominación y colegio]
+- Profesión y colegiación: Psicólogo General Sanitario, colegiado M-37127
 
 ## 2. Actividad y objeto
 
@@ -33,8 +33,8 @@ La web puede enlazar a servicios de terceros. Andrés no controla sus contenidos
 
 ## 6. Revisión antes del lanzamiento
 
-- Completar identidad, NIF, domicilio y contacto.
-- Confirmar colegio profesional y denominación pública.
+- Confirmar que el domicilio facilitado está completo para su publicación.
+- Confirmar colegio profesional y denominación pública: Psicólogo General Sanitario.
 - Revisar condiciones de la consulta online.
 - Revisar licencias de la fotografía y de las imágenes.
 - Confirmar enlace, proveedor y condiciones de Calendly.

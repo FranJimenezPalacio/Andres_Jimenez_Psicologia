@@ -1,13 +1,14 @@
 # Borrador de política de privacidad
 
-**Estado:** borrador. No publicar como versión definitiva hasta identificar los tratamientos reales, completar los campos entre corchetes y revisar el texto profesionalmente.
+**Estado:** borrador. La identidad del responsable está incorporada; no publicar como versión definitiva hasta identificar los tratamientos reales y revisar el texto profesionalmente.
 
 ## 1. Responsable del tratamiento
 
-- Responsable: [nombre completo o denominación legal]
-- NIF: [pendiente]
-- Domicilio: [pendiente]
-- Correo para privacidad: [pendiente]
+- Responsable: Andrés Jiménez Palacio
+- DNI/NIF: 11872214M
+- Domicilio: Salvador Dalí nº1
+- Correo para privacidad: andresjpsicologia@gmail.com
+- Profesión y colegiación: Psicólogo General Sanitario, colegiado M-37127
 - Delegado de Protección de Datos: [confirmar si existe o indicar que no aplica]
 
 ## 2. Qué datos trata actualmente esta web
@@ -39,7 +40,7 @@ Base jurídica para cada finalidad: [completar y revisar según el canal y el tr
 
 ## 5. Derechos
 
-La persona interesada debe poder solicitar acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad cuando proceda, así como retirar un consentimiento previamente otorgado. El canal para ejercerlos será: [correo de privacidad pendiente].
+La persona interesada debe poder solicitar acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad cuando proceda, así como retirar un consentimiento previamente otorgado. El canal previsto para ejercerlos será: andresjpsicologia@gmail.com.
 
 También debe indicarse la posibilidad de reclamar ante la Agencia Española de Protección de Datos cuando corresponda.
 
@@ -49,7 +50,7 @@ La web no solicita información clínica. No introducir datos de salud en formul
 
 ## 7. Pendientes críticos
 
-- Identificar al responsable real.
+- Confirmar que el domicilio facilitado está completo.
 - Mapear cada proveedor y tratamiento.
 - Confirmar configuración de Calendly y transferencias.
 - Definir plazos de conservación.
