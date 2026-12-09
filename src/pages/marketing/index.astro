@@ -15,21 +15,14 @@ const title = 'Panel de marketing';
   </head>
   <body>
     <main id="app" class="auth-shell">
-      <section class="auth-card" aria-labelledby="login-title">
-        <p class="eyebrow">Zona privada</p>
-        <h1 id="login-title">Panel de marketing</h1>
-        <p class="muted">Consulta agregada de la web. Las reservas se revisan en Calendly y las primeras sesiones las registra Andrés.</p>
-        <form id="login-form">
-          <label class="label" for="password">Contraseña</label>
-          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required />
-          <div class="form-actions"><button class="button" type="submit">Entrar</button><span id="login-status" class="status" role="status" aria-live="polite"></span></div>
-        </form>
+      <section class="auth-card">
+        <p class="eyebrow">Panel de marketing</p>
+        <h1>Cargando datos…</h1>
+        <p class="muted">Consultando solo métricas agregadas de GA4.</p>
       </section>
     </main>
     <script>
       const app = document.querySelector('#app');
-      const loginForm = document.querySelector('#login-form');
-      const loginStatus = document.querySelector('#login-status');
       const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
       const formatNumber = (value) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 }).format(Number(value || 0));
       const today = new Date();
@@ -55,9 +48,8 @@ const title = 'Panel de marketing';
 
       const showError = (message) => { app.className = 'auth-shell'; app.innerHTML = `<section class="auth-card"><p class="eyebrow">Panel de marketing</p><h1>No se pudieron cargar los datos</h1><p class="error">${escapeHtml(message)}</p><p class="muted">Comprueba la configuración de la Data API o inténtalo de nuevo más tarde.</p><button class="button secondary" id="retry">Volver a intentar</button></section>`; document.querySelector('#retry').addEventListener('click', () => location.reload()); };
       const loadData = async (startDate, endDate) => { app.className = 'auth-shell'; app.innerHTML = '<section class="auth-card"><p class="eyebrow">Panel de marketing</p><h1>Cargando datos…</h1><p class="muted">Consultando solo métricas agregadas de GA4.</p></section>'; try { const response = await fetch(`/api/marketing/data?startDate=${encodeURIComponent(startDate)}&endDate=${encodeURIComponent(endDate)}`, { credentials: 'same-origin' }); if (response.status === 401) return showLogin(); const data = await response.json(); if (!response.ok || data.status === 'error') return showError(data.message || 'No se pudieron cargar los datos.'); if (data.status === 'not_configured') return showError(`${data.message} Faltan: ${(data.missing || []).join(', ')}.`); dashboard(data); } catch { showError('No se pudo contactar con el Worker.'); } };
-      const showLogin = () => { location.reload(); };
-      loginForm.addEventListener('submit', async (event) => { event.preventDefault(); loginStatus.textContent = 'Comprobando…'; const password = new FormData(loginForm).get('password'); try { const response = await fetch('/api/marketing/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password }) }); if (!response.ok) { const data = await response.json().catch(() => ({})); loginStatus.textContent = data.error || 'No se pudo iniciar sesión.'; return; } const dates = range(28); loadData(dates.startDate, dates.endDate); } catch { loginStatus.textContent = 'No se pudo contactar con el Worker.'; } });
-      fetch('/api/marketing/session', { credentials: 'same-origin' }).then((response) => { if (response.ok) { const dates = range(28); loadData(dates.startDate, dates.endDate); } }).catch(() => {});
+      const dates = range(28);
+      loadData(dates.startDate, dates.endDate);
     </script>
   </body>
 </html>
