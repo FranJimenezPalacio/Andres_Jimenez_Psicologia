@@ -1,0 +1,63 @@
+---
+const title = 'Panel de marketing';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title} · Andrés Jiménez Psicología</title>
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <style>
+      :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#18372e;background:#f6f5ef;line-height:1.5}*{box-sizing:border-box}body{margin:0}.wrap{width:min(calc(100% - 2rem),1180px);margin:auto}.auth-shell{min-height:100vh;display:grid;place-items:center;padding:1rem}.auth-card,.panel-card{background:#fff;border:1px solid #d5dfd4;border-radius:1rem;box-shadow:0 12px 35px rgba(24,55,46,.08)}.auth-card{width:min(100%,440px);padding:2rem}.eyebrow{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:#c96842;margin:0 0 .65rem}.auth-card h1{font:400 2.5rem/1.05 Georgia,serif;margin:0 0 .8rem}.muted{color:#587064}.label{display:block;font-weight:700;margin:1.4rem 0 .45rem}.input{display:block;width:100%;padding:.85rem 1rem;border:1px solid #b9cbbd;border-radius:.55rem;font:inherit}.button{border:0;border-radius:999px;background:#174a3a;color:#fff;padding:.8rem 1.15rem;font:inherit;font-weight:700;cursor:pointer}.button:hover{background:#0e392c}.button.secondary{background:transparent;color:#174a3a;border:1px solid #174a3a}.form-actions{display:flex;align-items:center;gap:.75rem;margin-top:1.2rem}.status{min-height:1.5rem;color:#a33d2c;font-size:.92rem}.dashboard{padding:1.4rem 0 3rem}.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem}.topbar h1{font:400 clamp(2rem,4vw,3rem)/1 Georgia,serif;margin:0}.topbar p{margin:.35rem 0 0;color:#587064}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:.75rem;padding:1rem;margin-bottom:1rem}.control{display:flex;flex-direction:column;gap:.3rem;font-size:.84rem;font-weight:700}.control select,.control input{font:inherit;padding:.6rem .7rem;border:1px solid #b9cbbd;border-radius:.5rem;background:#fff;color:#18372e}.summary-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.75rem}.metric{padding:1rem}.metric strong{display:block;font-size:1.65rem;line-height:1.1;margin-top:.35rem}.metric span{display:block;color:#587064;font-size:.82rem}.section{margin-top:1rem;padding:1.2rem}.section h2{font:400 1.55rem Georgia,serif;margin:0 0 .8rem}.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{text-align:left;padding:.65rem .5rem;border-top:1px solid #e1e8df}th{color:#587064;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.chart{display:flex;align-items:end;gap:4px;min-height:180px;padding:1rem .25rem .25rem;border-bottom:1px solid #b9cbbd}.bar{flex:1;min-width:3px;background:#6c9b82;border-radius:4px 4px 0 0;position:relative}.bar:hover{background:#c96842}.bar small{position:absolute;bottom:-1.35rem;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.62rem;color:#587064}.error{padding:.8rem 1rem;background:#fff2eb;border:1px solid #efc3ae;border-radius:.6rem;color:#8f3928}.empty{color:#587064;padding:.6rem 0}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}@media(max-width:900px){.summary-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.topbar{align-items:flex-start;flex-direction:column}.summary-grid,.grid-2{grid-template-columns:1fr 1fr}.form-actions{align-items:stretch;flex-direction:column}.form-actions .button{width:100%}.controls{align-items:stretch;flex-direction:column}.control select,.control input{width:100%}.section{padding:1rem}.metric strong{font-size:1.3rem}}
+    </style>
+  </head>
+  <body>
+    <main id="app" class="auth-shell">
+      <section class="auth-card" aria-labelledby="login-title">
+        <p class="eyebrow">Zona privada</p>
+        <h1 id="login-title">Panel de marketing</h1>
+        <p class="muted">Consulta agregada de la web. Las reservas se revisan en Calendly y las primeras sesiones las registra Andrés.</p>
+        <form id="login-form">
+          <label class="label" for="password">Contraseña</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required />
+          <div class="form-actions"><button class="button" type="submit">Entrar</button><span id="login-status" class="status" role="status" aria-live="polite"></span></div>
+        </form>
+      </section>
+    </main>
+    <script>
+      const app = document.querySelector('#app');
+      const loginForm = document.querySelector('#login-form');
+      const loginStatus = document.querySelector('#login-status');
+      const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
+      const formatNumber = (value) => new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 }).format(Number(value || 0));
+      const today = new Date();
+      const localDate = (date) => { const year = date.getFullYear(); const month = String(date.getMonth() + 1).padStart(2, '0'); const day = String(date.getDate()).padStart(2, '0'); return `${year}-${month}-${day}`; };
+      const range = (days) => { const start = new Date(today); start.setDate(start.getDate() - days + 1); return { startDate: localDate(start), endDate: localDate(today) }; };
+
+      const table = (rows, headers, labels) => {
+        if (!rows?.length) return '<p class="empty">Sin datos en este periodo.</p>';
+        return `<div class="table-wrap"><table><thead><tr>${headers.map((header) => `<th>${escapeHtml(header)}</th>`).join('')}</tr></thead><tbody>${rows.map((row) => `<tr>${row.dimensions.map((item) => `<td>${escapeHtml(item)}</td>`).join('')}${row.metrics.map((item, index) => `<td>${formatNumber(item)}${labels?.[index] === 'percent' ? '%' : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      };
+
+      const dashboard = (data) => {
+        const summary = data.current.summary;
+        const metricCards = [['activeUsers','Usuarios activos'],['newUsers','Usuarios nuevos'],['sessions','Sesiones'],['screenPageViews','Vistas'],['engagedSessions','Sesiones con interacción'],['engagementRate','Tasa de interacción']].map(([key, label]) => `<article class="panel-card metric"><span>${label}</span><strong>${formatNumber(summary[key])}${key === 'engagementRate' ? '%' : ''}</strong></article>`).join('');
+        const trend = data.current.trend || []; const max = Math.max(...trend.map((item) => item.metrics[0] || 0), 1);
+        const bars = trend.map((item) => `<div class="bar" style="height:${Math.max(3, Math.round((item.metrics[0] / max) * 150))}px" title="${escapeHtml(item.dimensions[0])}: ${formatNumber(item.metrics[0])}"><small>${escapeHtml(item.dimensions[0].slice(6))}</small></div>`).join('');
+        app.className = 'dashboard';
+        app.innerHTML = `<div class="wrap"><header class="topbar"><div><p class="eyebrow">Zona privada</p><h1>Rendimiento de la web</h1><p>${escapeHtml(data.period.startDate)} — ${escapeHtml(data.period.endDate)} · Actualizado ${new Date(data.updatedAt).toLocaleString('es-ES')}</p></div><button class="button secondary" id="logout">Cerrar sesión</button></header><section class="panel-card controls"><label class="control">Periodo<select id="preset"><option value="7">Últimos 7 días</option><option value="28" selected>Últimos 28 días</option><option value="90">Últimos 90 días</option><option value="custom">Personalizado</option></select></label><label class="control">Desde<input id="start-date" type="date" value="${data.period.startDate}" /></label><label class="control">Hasta<input id="end-date" type="date" value="${data.period.endDate}" /></label><button class="button" id="refresh">Actualizar</button></section><section class="summary-grid">${metricCards}</section><section class="panel-card section"><div class="section-head"><h2>Tráfico diario</h2><span class="muted">Comparación: ${escapeHtml(data.comparison.startDate)} — ${escapeHtml(data.comparison.endDate)}</span></div><div class="chart">${bars || '<p class="empty">Sin datos en este periodo.</p>'}</div></section><section class="panel-card section"><div class="section-head"><h2>Clics hacia la agenda</h2><span class="muted">Evento calendar_link_click</span></div>${table(data.calendar, ['Día','Canal','Clics'])}</section><div class="grid-2"><section class="panel-card section"><h2>Canales</h2>${table(data.current.channels, ['Canal','Sesiones','Usuarios activos','Interacción'], ['number','number','percent'])}</section><section class="panel-card section"><h2>Fuente / medio</h2>${table(data.current.sources, ['Fuente / medio','Sesiones','Usuarios activos'])}</section><section class="panel-card section"><h2>Página de entrada</h2>${table(data.current.landingPages, ['Página','Sesiones','Usuarios activos'])}</section><section class="panel-card section"><h2>Página vista</h2>${table(data.current.pages, ['Página','Vistas','Usuarios activos'])}</section><section class="panel-card section"><h2>Dispositivo</h2>${table(data.current.devices, ['Dispositivo','Usuarios activos','Sesiones'])}</section><section class="panel-card section"><h2>Tiempo real</h2><p class="muted">Usuarios activos ahora</p><strong>${data.realtime === null ? 'No disponible' : formatNumber(data.realtime)}</strong><p class="muted">La API puede no ofrecer este dato según los permisos.</p></section></div></div>`;
+        document.querySelector('#logout').addEventListener('click', async () => { await fetch('/api/marketing/logout', { method: 'POST' }); location.reload(); });
+        document.querySelector('#preset').addEventListener('change', (event) => { if (event.target.value !== 'custom') { const dates = range(Number(event.target.value)); document.querySelector('#start-date').value = dates.startDate; document.querySelector('#end-date').value = dates.endDate; } });
+        document.querySelector('#refresh').addEventListener('click', () => loadData(document.querySelector('#start-date').value, document.querySelector('#end-date').value));
+      };
+
+      const showError = (message) => { app.className = 'auth-shell'; app.innerHTML = `<section class="auth-card"><p class="eyebrow">Panel de marketing</p><h1>No se pudieron cargar los datos</h1><p class="error">${escapeHtml(message)}</p><p class="muted">Comprueba la configuración de la Data API o inténtalo de nuevo más tarde.</p><button class="button secondary" id="retry">Volver a intentar</button></section>`; document.querySelector('#retry').addEventListener('click', () => location.reload()); };
+      const loadData = async (startDate, endDate) => { app.className = 'auth-shell'; app.innerHTML = '<section class="auth-card"><p class="eyebrow">Panel de marketing</p><h1>Cargando datos…</h1><p class="muted">Consultando solo métricas agregadas de GA4.</p></section>'; try { const response = await fetch(`/api/marketing/data?startDate=${encodeURIComponent(startDate)}&endDate=${encodeURIComponent(endDate)}`, { credentials: 'same-origin' }); if (response.status === 401) return showLogin(); const data = await response.json(); if (!response.ok || data.status === 'error') return showError(data.message || 'No se pudieron cargar los datos.'); if (data.status === 'not_configured') return showError(`${data.message} Faltan: ${(data.missing || []).join(', ')}.`); dashboard(data); } catch { showError('No se pudo contactar con el Worker.'); } };
+      const showLogin = () => { location.reload(); };
+      loginForm.addEventListener('submit', async (event) => { event.preventDefault(); loginStatus.textContent = 'Comprobando…'; const password = new FormData(loginForm).get('password'); try { const response = await fetch('/api/marketing/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ password }) }); if (!response.ok) { const data = await response.json().catch(() => ({})); loginStatus.textContent = data.error || 'No se pudo iniciar sesión.'; return; } const dates = range(28); loadData(dates.startDate, dates.endDate); } catch { loginStatus.textContent = 'No se pudo contactar con el Worker.'; } });
+      fetch('/api/marketing/session', { credentials: 'same-origin' }).then((response) => { if (response.ok) { const dates = range(28); loadData(dates.startDate, dates.endDate); } }).catch(() => {});
+    </script>
+  </body>
+</html>

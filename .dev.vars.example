@@ -1,0 +1,6 @@
+# Copia este archivo como .dev.vars y rellena valores solo para desarrollo local.
+# No uses estos valores en producción y no subas .dev.vars.
+MARKETING_PASSWORD=elige-una-clave-local
+GA4_PROPERTY_ID=123456789
+GA_SERVICE_ACCOUNT_EMAIL=cuenta-servicio@proyecto.iam.gserviceaccount.com
+GA_SERVICE_ACCOUNT_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\npega-la-clave-local-aqui\n-----END PRIVATE KEY-----\n"

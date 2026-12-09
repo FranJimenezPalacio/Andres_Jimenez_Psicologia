@@ -1,0 +1,131 @@
+---
+const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? '';
+const analyticsHost = import.meta.env.PUBLIC_ANALYTICS_HOST ?? '';
+---
+
+<div class="cookie-consent" data-cookie-consent hidden role="dialog" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description">
+  <div class="cookie-consent__copy">
+    <p class="eyebrow">Privacidad</p>
+    <h2 id="cookie-consent-title">¿Quieres ayudarnos a mejorar la web?</h2>
+    <p id="cookie-consent-description">Usamos analítica de forma opcional para saber qué contenidos se consultan. No usamos publicidad ni enviamos datos de reservas. Puedes cambiar de opinión cuando quieras.</p>
+  </div>
+  <div class="cookie-consent__actions">
+    <button type="button" class="button button-secondary" data-consent="reject">Rechazar</button>
+    <button type="button" class="button" data-consent="accept">Aceptar</button>
+  </div>
+</div>
+
+<script define:vars={{ measurementId, analyticsHost }}>
+  (() => {
+    const STORAGE_KEY = 'andres-analytics-consent';
+    const consentBanner = document.querySelector('[data-cookie-consent]');
+    const acceptButton = consentBanner?.querySelector('[data-consent="accept"]');
+    const rejectButton = consentBanner?.querySelector('[data-consent="reject"]');
+    const analyticsId = typeof measurementId === 'string' && /^G-[A-Z0-9]+$/i.test(measurementId) ? measurementId : '';
+    let analyticsLoaded = false;
+    let calendarEventSent = false;
+
+    const safePageLocation = () => {
+      const host = String(analyticsHost || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+      const path = `${window.location.pathname || '/'}`.replace(/[?#].*$/, '') || '/';
+      return host ? `https://${host}${path}` : path;
+    };
+
+    const deleteAnalyticsCookies = () => {
+      document.cookie.split(';').forEach((cookie) => {
+        const name = cookie.split('=')[0].trim();
+        if (name === '_ga' || name.startsWith('_ga_')) {
+          document.cookie = `${name}=; Max-Age=0; path=/`;
+          document.cookie = `${name}=; Max-Age=0; path=/; domain=${window.location.hostname}`;
+        }
+      });
+    };
+
+    const setBannerVisible = (visible) => {
+      if (!consentBanner) return;
+      consentBanner.hidden = !visible;
+    };
+
+    const loadGoogleTag = () => {
+      if (!analyticsId || analyticsLoaded) return;
+      analyticsLoaded = true;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag() { window.dataLayer.push(arguments); };
+      window.gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500,
+      });
+      window.gtag('consent', 'update', {
+        analytics_storage: 'granted',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
+      window.gtag('js', new Date());
+      window.gtag('config', analyticsId, {
+        send_page_view: false,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        ads_data_redaction: true,
+        page_title: 'Andrés Jiménez Psicología',
+        page_location: safePageLocation(),
+        page_referrer: '',
+      });
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(analyticsId)}`;
+      script.setAttribute('data-analytics-script', 'ga4');
+      document.head.appendChild(script);
+
+      window.gtag('event', 'page_view', {
+        page_title: 'Andrés Jiménez Psicología',
+        page_location: safePageLocation(),
+        page_referrer: '',
+      });
+    };
+
+    const updateConsent = (value) => {
+      window.localStorage.setItem(STORAGE_KEY, value);
+      if (value === 'granted') loadGoogleTag();
+      if (value === 'denied') deleteAnalyticsCookies();
+      setBannerVisible(false);
+    };
+
+    const storedConsent = window.localStorage.getItem(STORAGE_KEY);
+    if (storedConsent === 'granted') loadGoogleTag();
+    else if (storedConsent === 'denied') setBannerVisible(false);
+    else setBannerVisible(true);
+
+    acceptButton?.addEventListener('click', () => updateConsent('granted'));
+    rejectButton?.addEventListener('click', () => updateConsent('denied'));
+
+    document.querySelector('[data-analytics-withdraw]')?.addEventListener('click', () => {
+      window.localStorage.removeItem(STORAGE_KEY);
+      if (window.gtag) {
+        window.gtag('consent', 'update', {
+          analytics_storage: 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+        });
+      }
+      deleteAnalyticsCookies();
+      setBannerVisible(true);
+    });
+
+    document.querySelectorAll('[data-calendar-link]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (calendarEventSent || !window.gtag || window.localStorage.getItem(STORAGE_KEY) !== 'granted') return;
+        calendarEventSent = true;
+        window.gtag('event', 'calendar_link_click', {
+          link_text: 'Ver horarios disponibles',
+          event_category: 'engagement',
+        });
+      }, { once: false });
+    });
+  })();
+</script>

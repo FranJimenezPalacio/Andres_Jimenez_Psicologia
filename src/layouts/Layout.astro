@@ -1,5 +1,6 @@
 ---
 import { consulta } from '../config/consulta';
+import AnalyticsConsent from '../components/AnalyticsConsent.astro';
 import '../styles/global.css';
 const { title = consulta.marca, description = 'Terapia individual online para adultos, especializada en dependencia emocional y ansiedad en las relaciones.', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, consulta.siteUrl).toString();
@@ -39,10 +40,11 @@ const isPreview = import.meta.env.PUBLIC_PREVIEW === 'true' || consulta.siteUrl.
     <footer class="site-footer">
       <div class="container footer-grid">
         <div><a class="brand brand-footer" href="/"><span>Andrés Jiménez</span><small>Psicología</small></a><p>{consulta.denominacion} · Colegiado {consulta.colegiacion}</p></div>
-        <div class="footer-links"><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a><a href="/cookies/">Cookies</a><a href="/reservar/">Contacto y agenda</a></div>
+        <div class="footer-links"><a href="/aviso-legal/">Aviso legal</a><a href="/privacidad/">Privacidad</a><a href="/cookies/">Cookies</a><a href="/reservar/">Contacto y agenda</a><button type="button" class="footer-consent" data-analytics-withdraw>Retirar consentimiento analítico</button></div>
       </div>
       <div class="container footer-note"><p>Consulta online para adultos. La información de esta web no sustituye una valoración profesional.</p><p>© {new Date().getFullYear()} {consulta.marca}</p></div>
     </footer>
+    <AnalyticsConsent />
     <script>
       const toggle = document.querySelector('.menu-toggle');
       const nav = document.querySelector('#main-nav');
