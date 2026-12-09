@@ -3,6 +3,10 @@
   "name": "andres-jimenez-psicologia",
   "compatibility_date": "2026-12-07",
   "main": "worker/index.js",
+  "vars": {
+    "GA4_PROPERTY_ID": "568536306",
+    "GA_SERVICE_ACCOUNT_EMAIL": "analytics-reader@uplifted-scout-517214-p3.iam.gserviceaccount.com"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
