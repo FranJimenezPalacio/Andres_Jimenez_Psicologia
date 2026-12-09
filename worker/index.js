@@ -86,7 +86,7 @@ const requireConfig = (env) => {
   return missing;
 };
 
-const pemToBytes = (pem) => Uint8Array.from(atob(pem.replace(/-----(BEGIN|END) PRIVATE KEY-----/g, '').replace(/\s/g, '')), (char) => char.charCodeAt(0));
+const pemToBytes = (pem) => Uint8Array.from(atob(pem.replace(/\\n/g, '\n').replace(/-----(BEGIN|END) PRIVATE KEY-----/g, '').replace(/\s/g, '')), (char) => char.charCodeAt(0));
 
 const serviceToken = async (env) => {
   const header = textBase64Url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
