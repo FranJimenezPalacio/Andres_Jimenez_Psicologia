@@ -42,9 +42,6 @@ const sessionValue = async (secret) => {
 };
 
 const hasSession = async (request, env) => {
-  // Temporary: the marketing panel is open until authentication is re-enabled.
-  return true;
-  /*
   try {
     const cookie = request.headers.get('cookie')?.split(';').map((item) => item.trim()).find((item) => item.startsWith(`${SESSION_COOKIE}=`));
     if (!cookie) return false;
@@ -55,7 +52,6 @@ const hasSession = async (request, env) => {
   } catch {
     return false;
   }
-  */
 };
 
 const sessionCookie = async (request, env) => {
