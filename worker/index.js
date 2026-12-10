@@ -6,7 +6,7 @@ const failedAttempts = new Map();
 
 const json = (body, status = 200, extra = {}) => new Response(JSON.stringify(body), {
   status,
-  headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra },
+  headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type', ...extra },
 });
 
 const marketingHeaders = (headers = {}) => ({
@@ -209,6 +209,7 @@ const handleLogin = async (request, env) => {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url); const path = url.pathname;
+    if (request.method === 'OPTIONS' && path.startsWith('/api/marketing/')) return new Response(null, { status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type' } });
     if (path === '/api/marketing/login' && request.method === 'POST') return handleLogin(request, env);
     if (path === '/api/marketing/logout' && request.method === 'POST') return json({ ok: true }, 200, { 'set-cookie': clearCookie });
     if (path.startsWith('/api/marketing/')) {
