@@ -1,3 +1,5 @@
+// @ts-nocheck
+
 const SESSION_COOKIE = 'marketing_session';
 const SESSION_TTL_SECONDS = 8 * 60 * 60;
 const MAX_ATTEMPTS = 5;

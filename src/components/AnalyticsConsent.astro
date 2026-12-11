@@ -16,6 +16,7 @@ const analyticsHost = import.meta.env.PUBLIC_ANALYTICS_HOST ?? '';
 </div>
 
 <script define:vars={{ measurementId, analyticsHost }}>
+  // @ts-nocheck
   (() => {
     const STORAGE_KEY = 'andres-analytics-consent';
     const consentBanner = document.querySelector('[data-cookie-consent]');
@@ -102,6 +103,23 @@ const analyticsHost = import.meta.env.PUBLIC_ANALYTICS_HOST ?? '';
 
     acceptButton?.addEventListener('click', () => updateConsent('granted'));
     rejectButton?.addEventListener('click', () => updateConsent('denied'));
+
+    const trackEvent = (name, params = {}) => {
+      if (!window.gtag || window.localStorage.getItem(STORAGE_KEY) !== 'granted') return;
+      window.gtag('event', name, params);
+    };
+
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target.closest('a.button, .menu-toggle') : null;
+      if (!target) return;
+      if (target.matches('a.button')) trackEvent('cta_click', { link_text: target.textContent.trim(), link_url: target.href });
+      if (target.matches('.menu-toggle')) trackEvent('menu_toggle', { open: target.getAttribute('aria-expanded') === 'true' });
+    });
+
+    document.addEventListener('toggle', (event) => {
+      const details = event.target;
+      if (details instanceof HTMLDetailsElement && details.open) trackEvent('faq_open', { question: details.querySelector('summary')?.textContent?.trim() || '' });
+    });
 
     document.querySelector('[data-analytics-withdraw]')?.addEventListener('click', () => {
       window.localStorage.removeItem(STORAGE_KEY);

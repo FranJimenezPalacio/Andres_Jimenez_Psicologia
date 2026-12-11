@@ -5,6 +5,13 @@ import '../styles/global.css';
 const { title = consulta.marca, description = 'Terapia individual online para adultos, especializada en dependencia emocional y ansiedad en las relaciones.', noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, consulta.siteUrl).toString();
 const isPreview = import.meta.env.PUBLIC_PREVIEW === 'true' || consulta.siteUrl.includes('.pages.dev') || consulta.siteUrl.includes('localhost');
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'ProfessionalService', name: consulta.marca, url: consulta.siteUrl, description, serviceType: consulta.servicio, areaServed: 'España', provider: { '@type': 'Person', name: consulta.profesional, jobTitle: consulta.denominacion, identifier: consulta.colegiacion }, offers: { '@type': 'Offer', price: '60', priceCurrency: 'EUR' } },
+    ...(Astro.url.pathname !== '/' ? [{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: new URL('/', consulta.siteUrl).toString() }, { '@type': 'ListItem', position: 2, name: title, item: canonical }] }] : []),
+  ],
+};
 ---
 <!doctype html>
 <html lang="es">
@@ -21,6 +28,7 @@ const isPreview = import.meta.env.PUBLIC_PREVIEW === 'true' || consulta.siteUrl.
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#174a3a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
