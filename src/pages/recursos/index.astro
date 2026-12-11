@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { getCollection } from 'astro:content';
 const recursos = (await getCollection('recursos')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
-<Layout title="Recursos sobre relaciones, ansiedad y límites">
+<Layout title="Recursos sobre relaciones, ansiedad y límites" description="Artículos breves de Andrés Jiménez sobre dependencia emocional, ansiedad en las relaciones, autoestima y límites.">
   <section class="page-intro"><div class="container"><p class="eyebrow">Recursos</p><h1>Ideas para entenderte mejor.</h1><p>Artículos breves sobre dependencia emocional, ansiedad en las relaciones, autoestima y límites.</p></div></section>
   <section class="section"><div class="container"><div class="legal-note"><strong>Contenido en preparación.</strong> Estos artículos están redactados y pendientes de revisión de Andrés antes de publicarse. No se muestran todavía como páginas públicas ni forman parte del sitemap.</div><div class="resource-grid">{recursos.map((recurso) => <article class="resource-card"><time datetime={recurso.data.date.toISOString()}>{recurso.data.topic}</time><h2>{recurso.data.title}</h2><p>{recurso.data.description}</p><p class="resource-status">Borrador pendiente de revisión</p></article>)}</div><div class="actions"><a class="button button-secondary" href="/reservar/">Hablar con Andrés</a></div></div></section>
 </Layout>
