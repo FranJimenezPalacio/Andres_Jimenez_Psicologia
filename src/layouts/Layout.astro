@@ -62,6 +62,15 @@ const structuredData = {
       toggle?.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') === 'true'; toggle.setAttribute('aria-expanded', String(!open)); nav?.classList.toggle('is-open', !open); });
       nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
       document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
+      const mobileRevealSections = document.querySelectorAll('.mobile-reveal');
+      const syncMobileReveal = () => {
+        mobileRevealSections.forEach((section) => {
+          if (window.matchMedia('(max-width: 760px)').matches) section.removeAttribute('open');
+          else section.setAttribute('open', '');
+        });
+      };
+      syncMobileReveal();
+      window.addEventListener('resize', syncMobileReveal);
     </script>
   </body>
 </html>
