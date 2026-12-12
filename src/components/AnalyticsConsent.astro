@@ -23,13 +23,28 @@ const analyticsHost = import.meta.env.PUBLIC_ANALYTICS_HOST ?? '';
     const acceptButton = consentBanner?.querySelector('[data-consent="accept"]');
     const rejectButton = consentBanner?.querySelector('[data-consent="reject"]');
     const analyticsId = typeof measurementId === 'string' && /^G-[A-Z0-9]+$/i.test(measurementId) ? measurementId : '';
+    const campaignFields = { utm_source: 'campaign_source', utm_medium: 'campaign_medium', utm_campaign: 'campaign_name' };
+    const campaignValuePattern = /^[a-z0-9][a-z0-9._-]{0,79}$/;
     let analyticsLoaded = false;
     let calendarEventSent = false;
+
+    const safeCampaignParams = () => {
+      const params = new URLSearchParams(window.location.search);
+      return Object.entries(campaignFields).reduce((campaign, [utmKey, gaKey]) => {
+        const value = (params.get(utmKey) || '').trim().toLowerCase();
+        if (value && campaignValuePattern.test(value)) campaign[gaKey] = value;
+        return campaign;
+      }, {});
+    };
 
     const safePageLocation = () => {
       const host = String(analyticsHost || '').replace(/^https?:\/\//, '').replace(/\/.*$/, '');
       const path = `${window.location.pathname || '/'}`.replace(/[?#].*$/, '') || '/';
       return host ? `https://${host}${path}` : path;
+    };
+
+    const cleanAddressBar = () => {
+      if (window.location.search) window.history.replaceState({}, document.title, `${window.location.pathname || '/'}${window.location.hash || ''}`);
     };
 
     const deleteAnalyticsCookies = () => {
@@ -50,6 +65,8 @@ const analyticsHost = import.meta.env.PUBLIC_ANALYTICS_HOST ?? '';
     const loadGoogleTag = () => {
       if (!analyticsId || analyticsLoaded) return;
       analyticsLoaded = true;
+      const campaignParams = safeCampaignParams();
+      cleanAddressBar();
       window.dataLayer = window.dataLayer || [];
       window.gtag = function gtag() { window.dataLayer.push(arguments); };
       window.gtag('consent', 'default', {
@@ -66,27 +83,34 @@ const analyticsHost = import.meta.env.PUBLIC_ANALYTICS_HOST ?? '';
         ad_personalization: 'denied',
       });
       window.gtag('js', new Date());
-      window.gtag('config', analyticsId, {
-        send_page_view: false,
-        allow_google_signals: false,
-        allow_ad_personalization_signals: false,
-        ads_data_redaction: true,
-        page_title: 'Andrés Jiménez Psicología',
-        page_location: safePageLocation(),
-        page_referrer: '',
-      });
+      window[`ga-disable-${analyticsId}`] = true;
 
       const script = document.createElement('script');
       script.async = true;
       script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(analyticsId)}`;
       script.setAttribute('data-analytics-script', 'ga4');
-      document.head.appendChild(script);
-
-      window.gtag('event', 'page_view', {
-        page_title: 'Andrés Jiménez Psicología',
-        page_location: safePageLocation(),
-        page_referrer: '',
+      script.addEventListener('load', () => {
+        window[`ga-disable-${analyticsId}`] = false;
+        window.gtag('set', 'send_page_view', false);
+        Object.entries(campaignParams).forEach(([key, value]) => window.gtag('set', key, value));
+        window.gtag('config', analyticsId, {
+          send_page_view: false,
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false,
+          ads_data_redaction: true,
+          page_title: 'Andrés Jiménez Psicología',
+          page_location: safePageLocation(),
+          page_referrer: '',
+          ...campaignParams,
+        });
+        window.gtag('event', 'page_view', {
+          page_title: 'Andrés Jiménez Psicología',
+          page_location: safePageLocation(),
+          page_referrer: '',
+          ...campaignParams,
+        });
       });
+      document.head.appendChild(script);
     };
 
     const updateConsent = (value) => {
@@ -112,7 +136,7 @@ const analyticsHost = import.meta.env.PUBLIC_ANALYTICS_HOST ?? '';
     document.addEventListener('click', (event) => {
       const target = event.target instanceof Element ? event.target.closest('a.button, .menu-toggle') : null;
       if (!target) return;
-      if (target.matches('a.button')) trackEvent('cta_click', { link_text: target.textContent.trim(), link_url: target.href });
+      if (target.matches('a.button') && !target.matches('[data-calendar-link]')) trackEvent('cta_click', { link_text: target.textContent.trim() });
       if (target.matches('.menu-toggle')) trackEvent('menu_toggle', { open: target.getAttribute('aria-expanded') === 'true' });
     });
 
